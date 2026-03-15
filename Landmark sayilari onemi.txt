@@ -1,0 +1,5 @@
+Literatür Standartları: Biyomedikal görüntüleme alanında bu işin "Şampiyonlar Ligi" kabul edilen ISBI 2015 Grand Challenge yarışması, literatürde bir standart belirlemiştir ve o yarışmada modellerden sadece 19 landmark tespit etmeleri istenmiştir. Yani senin 29 nokta bulan modelin, o ünlü akademik yarışmaların standardından bile daha kapsamlı bir iş yapıyor!
+
+
+
+"Modelimizin çıktı kapasitesi, kullandığımız veri setindeki uzman hekimlerin etiketleme standartlarına (29 nokta) göre optimize edilmiştir. Literatürdeki temel ISBI çalışmalarında 19 anatomik nokta referans alınırken, bizim geliştirdiğimiz U-Net modeli 29 noktayı tespit ederek ortodontik teşhis için gereken tüm temel açıların (SNA, SNB vb.) hesaplanmasına tam olanak sağlamaktadır

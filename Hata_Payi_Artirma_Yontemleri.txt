@@ -1,0 +1,34 @@
+METHOD 1 = VERI ARTIRMA / DATA AUGMENTATION
+
+
+Sorun: Model hep dik duran kafalar gördüyse, hafif eğik bir boyun gördüğünde kafası karışır.
+
+Çözüm: Eğitim sırasında (Colab'de) fotoğrafları rastgele hafifçe döndürür (-10 ile +10 derece arası), sağa sola kaydırır veya parlaklığıyla oynarsak, elindeki 400 resim sanki 4000 resimmiş gibi etki yaratır. Model ezberlemeyi bırakıp anatominin mantığını öğrenir.
+
+
+
+
+METHOD 2 = SIGMA DEGERINI KUCULTMEK (Daha Keskin Noktalar)
+
+
+Sorun: Kodumuzda sigma=5 kullanıyoruz. Bu, her bir referans noktası için 5 piksellik kocaman parlayan bir daire (ısı haritası) çiziyor. Model bu dairenin "neresinden" tutturursa başarılı sayıyor kendini ama mm hesabı yaparken merkeze uzak kalabiliyor.
+
+Çözüm: sigma=3 veya sigma=2 yaparsak, ısı haritası ufacık bir noktaya dönüşür. Model daha dar bir hedefi vurmaya zorlanır, bu da milimetrik hassasiyeti (2.0mm başarısını) 
+doğrudan artırır.
+
+
+
+
+
+3. DINAMIK OGRENME ORANI (Learning Rate Scheduler)
+Sorun: Kodda lr=0.0005 ile sabit hızda eğitiyoruz. Eğitimin sonlarına doğru loss (hata) çok küçüldüğünde, model hala büyük adımlar atarak hedefi ıskalayabiliyor.
+
+Çözüm: Koda bir "Fren Sistemi" (Scheduler) ekleriz. Model bakar ki hata oranı artık düşmüyor, öğrenme hızını yarı yarıya düşürür (lr=0.00025). Böylece o küçücük noktayı tam deliğine oturtana kadar ince ayar yapar.
+
+
+
+
+
+
+4. DAHA UZUN EGITIM (Epoch Artırmak)
+Şu anki başarı grafiğin %72'lerde kalmış. Eğer Validation Loss (Test hatası) hala düşme eğilimindeyse, 20 veya 50 Epoch bu iş için yetersiz gelmiş olabilir. Augmentation (Veri artırma) ekledikten sonra modeli 100 veya 150 Epoch eğitmek sonuçları çok ciddi şekilde yukarı çeker.

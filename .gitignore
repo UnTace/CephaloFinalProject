@@ -1,0 +1,17 @@
+# Dev Arşivler
+*.zip
+
+# Modeller ve Ağırlıklar
+*.pth
+modeller/
+eski modeller/
+
+# Veri Setleri
+test/
+train/
+
+# Python ve Ortam Dosyaları
+.idea/
+.venv/
+.venv1/
+__pycache__/

@@ -1,0 +1,6 @@
+
+
+VALID ===> Test kodunu "valid" değeri ile çalıştırırsak, o anki rastgele 150 resmi kendi öğrendiği biçimde spontane bir şekilde test edicek.
+
+
+TRAIN ===> Test kodunu "train" değeri ile çalıştırırsak, model eğitimi sırasında 700 tane resmin hepsini zaten öğrendiği için ezbere bir şekilde sonuçlar verecek.
